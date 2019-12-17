@@ -1,2 +1,3 @@
 * When the user reaches the payment screen indicating how much they have earned from the task (total earnings / 20), the experimenter must press the 'm' key to exit that screen.
 * The next screen shown after the payment screen is the "The experiment has finished" screen, which the user should either wait 5 seconds for the screen to disappear and for the app to close, or press any key to expedite app closing
+* Data should be saved on the desktop in a "Effort-Data" folder.
