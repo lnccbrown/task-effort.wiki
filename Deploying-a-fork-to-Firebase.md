@@ -134,8 +134,21 @@ Select firebase-deploy-merge-demand, and run workflow. Make sure to apply follow
 
 In our case the dialog looks as follows
 
-![image](https://user-images.githubusercontent.com/1238840/198076772-822e4d56-0dfa-4b09-869c-b1d0f5eafb5a.png)
+![image](https://user-images.githubusercontent.com/1238840/198113551-33fee0bc-7a42-42c8-abd0-aa487a796f4e.png)
 
 ## 11. Confirm behavior of QA deployment
 
+If deployment works, your action will get a green check mark
+![image](https://user-images.githubusercontent.com/1238840/198113676-a46bef4e-dadb-4e1e-928b-20d47cdde565.png)
+
+You can click on your action and explore your logs. Under the `action-deploy-host` step and look for the temporary url. Visit that url and confirm the behavior of your task
+
+![image](https://user-images.githubusercontent.com/1238840/198114483-0e31b322-607e-40f6-9106-902c278b7abc.png)
+
+
 ## 12. Deploy to production (a.k.a live channel)
+
+Once you have confirmed that your task is working as expected, you can re-run the `firebase-deploy-merge-ondemand` action but this time deploy to the "live" channel
+
+![image](https://user-images.githubusercontent.com/1238840/198114797-410355f9-0b01-4021-8379-ddbaf86bb254.png)
+
