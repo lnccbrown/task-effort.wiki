@@ -148,7 +148,7 @@ You can click on your action and explore your logs. Under the `action-deploy-hos
 
 ## 12. Deploy to production (a.k.a live channel)
 
-Once you have confirmed that your task is working as expected, you can re-run the `firebase-deploy-merge-ondemand` action but this time deploy to the "live" channel
+Once you have confirmed that your task is working as expected, you can re-run the `firebase-deploy-merge-demand` action but this time deploy to the "live" channel
 
 ![image](https://user-images.githubusercontent.com/1238840/198114797-410355f9-0b01-4021-8379-ddbaf86bb254.png)
 
