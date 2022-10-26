@@ -1,4 +1,4 @@
-If your lab plans on deploying this task to your own Firebase, but you do not expect to develop further changes and only deploy changes as developed by Brown, you can proceed as follows:
+If your lab plans on deploying this task to your own Firebase, but you do not expect to develop further changes and only deploy changes as developed by Brown, then these instructions are for you!
 
 ## 1. Fork this repository
 
@@ -62,13 +62,17 @@ At this point you will need to add a new file (or use an existing one if there i
 
 To find the Firebase details for your project, follow the instructions detailed [here](https://brown-ccv.github.io/honeycomb-docs/docs/firebase#3-copying-web-app-credentials)
 
-## 6. Check/Update project-id  
+## 6. Check/Update `project-id`  
 
-The correct project-id is needed inside the `.firebaserc` and 
+The correct project-id is needed inside the [`.firebaserc`](https://github.com/lnccbrown/task-effort/.firebaserc) and [`.github/workflows/firebase-hosting-merge.yml`](https://github.com/lnccbrown/task-effort/blob/8102308fc2a7c0e8ec15dae5d44bd5ca49c181ba/.github/workflows/firebase-hosting-merge.yml#L50)
 
-7. Commit and push your changes.
+## 7. Commit and push your changes and publish branch
 
-8. Use Firebase CLI to create a service account
+If these operations aren't very familiar to you, please use the GitHub Desktop App as it will set up the correct branches in the remote to track for you in an intuitive way.
+
+Note: You should not merge this branch to `main` branch. In the future, you will be bringing changes from the `main` branch to your branch and this is where you'll work and deploy from.
+
+## 8. Use Firebase CLI to create a service account
 
 With the terminal open in your branch, type 
 
@@ -82,13 +86,13 @@ Then type:
 firebase init hosting:github
 ```
 
-You may need to grant Firebase access to your Github organization or user. read instructions in the command prompts carefully and 
+You may need to grant Firebase access to your Github organization or user. Read instructions in the command prompts carefully and 
 
 This will alter existing actions. You will need to discard those changes. However, this will create a service account as a secret in your github project that will be used for deployment. To confirm, in GitHub visit Settings -> Secrets
 
 
 
-9. Deploy
+## 9. Deploy (a test first)
 
 Go to the actions Tab.
 
