@@ -58,9 +58,11 @@ You can then publish your new branch and open your code on VSCode
 
 ## 5. Add your Firebase specific environment variables
 
-At this point you will need to add a new file (or use an existing one if there is already a file with your lab's name). You will need to fill-in the environment variables needed for deployment in a `env/.env.firebase-<lab>` file. You can use `env/.env.firebase-lncc` as a guide
+At this point you will need to add a new file (or use an existing one if there is already a file with your lab's name). You will need to fill-in the environment variables needed for deployment in a `env/.env.firebase-<lab>` file. If there is not a file for your lab in the `.env` folder, then make a copy of `env/.env.firebase-lncc`, replace `lncc` in the filename with your lab's name, and change the variables inside for your firebase project. 
 
 To find the Firebase details for your project, follow the instructions detailed [here](https://brown-ccv.github.io/honeycomb-docs/docs/firebase#3-copying-web-app-credentials)
+
+*Caution:* The filename pattern is important, make sure it's called `.env.firebase-<yourlab>`, where `<yourlab>` is appropriately substituted
 
 ## 6. Check/Update `project-id`  
 
@@ -72,8 +74,11 @@ If these operations aren't very familiar to you, please use the GitHub Desktop A
 
 Note: You should not merge this branch to `main` branch. In the future, you will be bringing changes from the `main` branch to your branch and this is where you'll work and deploy from.
 
+As a reference, your commits should be very similar to [these](https://github.com/brown-ccv/task-effort/commit/3bad1057f8cefb6d0ebe0d320508f97892f042f3)
+
 ## 8. Use Firebase CLI to create a service account
 
+Follow [these instructions](https://firebase.google.com/docs/cli/) if you need to download/install the Firebase Command Line Tools
 With the terminal open in your branch, type 
 
 ```
@@ -86,18 +91,51 @@ Then type:
 firebase init hosting:github
 ```
 
-You may need to grant Firebase access to your Github organization or user. Read instructions in the command prompts carefully and 
+You may need to grant Firebase access to your Github organization or user. Read instructions in the command prompts carefully. Follw all questions, these may look as follows:
 
-This will alter existing actions. You will need to discard those changes. However, this will create a service account as a secret in your github project that will be used for deployment. To confirm, in GitHub visit Settings -> Secrets
+```
+For which GitHub repository would you like to set up a GitHub workflow? (format: user/repository) brown-ccv/task
+-effort
+
+✔  Uploaded service account JSON to GitHub as secret FIREBASE_SERVICE_ACCOUNT_TASK_EFFORT_CCV. 
+i  You can manage your secrets at https://github.com/brown-ccv/task-effort/settings/secrets. 
+
+? Set up the workflow to run a build script before every deploy? (y/N) No
+? GitHub workflow file for PR previews exists. Overwrite? firebase-hosting-pull-request.yml No
+? Set up automatic deployment to your site's live channel when a PR is merged? No
+
+i  Action required: Visit this URL to revoke authorization for the Firebase CLI GitHub OAuth App: 
+https://github.com/settings/connections/applications/89cf50f02ac6aaed3484
+i  Action required: Push any new workflow file(s) to your repo 
+
+i  Writing configuration info to firebase.json... 
+i  Writing project information to .firebaserc... 
+```
+
+Although we didn't generate new workflows, this process created a service account as a secret in your github project that will be used for deployment. To confirm, in GitHub visit Settings -> Secrets
 
 
+## 9. Update Service Account name in you deployment action
+
+* Note the name of your service account printed after the first question, in this example it was `FIREBASE_SERVICE_ACCOUNT_TASK_EFFORT_CCV`. 
+* Update the file `.github/workflows/firebase-hosting-merge.yml` around line 48 to match your service account name.
+* Commit and push. Your changes should look similar to [these](https://github.com/brown-ccv/task-effort/commit/e81a63677a212ad7e66455899a4eebddbb84d65a)
 
 ## 9. Deploy (a test first)
 
-Go to the actions Tab.
+Go to the actions tab and enable them
 
-Enable 
+![image](https://user-images.githubusercontent.com/1238840/198076269-46defbfa-b179-4bed-8945-8b0ccb65c8a7.png)
 
-Hit firebase-deploy-merge-demand
+Select firebase-deploy-merge-demand, and run workflow. Make sure to apply following changes
+* Choose your lab's branch.
+* Type suffix for your lab's environment file 
+* Choose `qa` channel.
 
-Choose your lab's branch. If you are testing choose `qa` channel. If you want to go live, choose `live` channel.
+In our case the dialog looks as follows
+
+![image](https://user-images.githubusercontent.com/1238840/198076772-822e4d56-0dfa-4b09-869c-b1d0f5eafb5a.png)
+
+## 11. Confirm behavior of QA deployment
+
+## 12. Deploy to production (a.k.a live channel)
